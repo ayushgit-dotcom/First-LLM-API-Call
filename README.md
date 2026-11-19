@@ -1,47 +1,52 @@
-# 🤖 AI Chatbot – Your First LLM API Call
+# StudyBuddy AI – Gemini-Powered Study Assistant
 
-A beginner-friendly terminal-based AI chatbot built using Python and Google's Gemini API. This project demonstrates how to integrate a Large Language Model (LLM) into a Python application and create an interactive chatbot with conversation memory.
+StudyBuddy AI is a Python-based conversational AI study assistant powered by Google's Gemini API. It helps students understand concepts, generate quizzes, and interact through context-aware conversations.
 
-## ✨ Features
+## Features
 
-- **Gemini API Integration:** Communicates with Google's Gemini AI model.
-- **Interactive Chat:** Ask questions and receive AI-generated responses directly in the terminal.
-- **Conversation Memory:** Understands follow-up questions using previous messages in the current session.
-- **Secure API Key Management:** Stores API credentials in a `.env` file.
-- **Error Handling:** Handles API errors without immediately terminating the chatbot.
-- **Exit Command:** Type `quit` to end the conversation.
-- **Beginner-Friendly:** Simple Python code with a reusable `ask_llm()` function.
+- **AI Chatbot:** Ask questions and receive AI-generated responses.
+- **Conversation Memory:** Maintains the latest 10 user and assistant messages.
+- **System Prompt:** Uses reusable instructions to define the assistant's behaviour.
+- **Concept Explanation:** Explain any topic using the `/explain` command.
+- **Quiz Generation:** Generate multiple-choice quizzes using `/quiz`.
+- **Context Management:** Automatically removes older messages while preserving the system prompt.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
-- Python 3.12
+- Python
 - Google Gemini API
-- Google Gen AI Python SDK (`google-genai`)
-- Python-dotenv
+- Google Gen AI SDK
+- python-dotenv
+- Git and GitHub
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 First-LLM-API-Call/
 │
-├── .venv/              # Virtual environment
-├── main.py             # Main chatbot application
-├── test_api.py         # Initial API connection test
-├── requirements.txt    # Project dependencies
-├── .env                # Gemini API key (private)
-├── .gitignore          # Files excluded from Git
-└── README.md           # Project documentation
+├── main.py
+├── prompts.py
+├── conversation.py
+├── templates.py
+│
+├── test_context.py
+├── test_conversation.py
+├── test_templates.py
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ayushgit-dotcom/First-LLM-API-Call.git
 ```
 
-### 2. Open the project folder
+### 2. Open the project directory
 
 ```bash
 cd First-LLM-API-Call
@@ -53,10 +58,10 @@ cd First-LLM-API-Call
 python -m venv .venv
 ```
 
-Activate it on Windows PowerShell:
+Activate it on Windows:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\activate
 ```
 
 ### 4. Install dependencies
@@ -65,87 +70,56 @@ Activate it on Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### 5. Configure your API key
+### 5. Configure your Gemini API key
 
-Create a `.env` file in the project directory and add:
+Create a `.env` file in the project directory:
 
 ```env
-GEMINI_API_KEY=your_actual_api_key_here
+GEMINI_API_KEY=your_api_key_here
 ```
 
-Get your Gemini API key from [Google AI Studio](https://aistudio.google.com/).
+Never upload your `.env` file to GitHub.
 
-### 6. Run the chatbot
+### 6. Run StudyBuddy
 
 ```bash
 python main.py
 ```
 
-## 💬 Example Interaction
+## Available Commands
 
-```text
-================================
-          AI CHATBOT
-================================
-Ask me anything!
-Type 'quit' to exit.
---------------------------------
+| Command | Description |
+|---|---|
+| `/explain Python` | Explains Python |
+| `/quiz Python 5` | Generates 5 Python questions |
+| `/quiz Data Structures 5` | Generates 5 Data Structures questions |
+| `quit` | Exits the chatbot |
 
-You: What is Generative AI?
+## Running Tests
 
-Bot: Generative AI is a type of artificial intelligence
-that creates new content such as text, images, audio and code.
-
-You: What are its advantages?
-
-Bot: Generative AI offers advantages such as increased
-productivity, creativity, automation and personalization.
-
-You: quit
-
-Bot: Goodbye! Have a great day!
+```bash
+python test_conversation.py
+python test_templates.py
+python test_context.py
 ```
 
-## 🧠 How It Works
+## Learning Outcomes
 
-1. The application loads the Gemini API key from the `.env` file.
-2. The Gemini client establishes a connection to the API.
-3. A chat session is created to maintain conversation history.
-4. The user enters a question in the terminal.
-5. The `ask_llm()` function sends the message to Gemini.
-6. Gemini generates a response using the conversation context.
-7. The chatbot displays the response and waits for the next message.
+Through this project, I explored:
 
-## 🔐 Security
+- Integrating an LLM using an API.
+- Writing reusable system prompts.
+- Managing conversation history using Python classes.
+- Building reusable prompt templates.
+- Implementing chatbot commands.
+- Managing context length in AI applications.
 
-- Never upload your `.env` file to GitHub.
-- Keep your Gemini API key private.
-- The `.gitignore` file excludes sensitive files and the virtual environment.
+## Internship Project
 
-## 🚀 Future Improvements
-
-- Add a graphical user interface (GUI).
-- Add support for different AI models.
-- Implement conversation export.
-- Add customizable chatbot personalities.
-- Improve error handling and response formatting.
-
-## 🎯 Learning Outcomes
-
-Through this project, I learned:
-
-- How to work with Large Language Model APIs.
-- How to integrate Gemini into Python applications.
-- How to manage API keys using environment variables.
-- How to create reusable Python functions.
-- How to maintain conversation history.
-- How to handle API errors.
-- How to build an interactive terminal-based chatbot.
-
-## 🙌 Acknowledgement
-
-This project was developed as part of my **Generative AI Internship at SkillMe**, with the goal of gaining practical experience in working with LLM APIs and Python-based AI applications.
+Developed as part of the **Generative AI Virtual Internship at SkillMe – Week 2**.
 
 ---
 
-**Built with Python and Google Gemini API.** ❤️
+**Author:** Ayushman Raula
+
+[GitHub Profile](https://github.com/ayushgit-dotcom)
