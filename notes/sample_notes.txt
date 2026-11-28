@@ -1,0 +1,4 @@
+Study techniques include active recall and spaced repetition.
+Active recall means trying to remember information without looking at the notes.
+Spaced repetition means reviewing information at increasing intervals over time.
+Breaking a large topic into smaller sections can make revision easier.

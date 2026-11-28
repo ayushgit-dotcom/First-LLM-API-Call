@@ -1,0 +1,7 @@
+Artificial intelligence (AI) is the field of building systems that perform tasks associated with human intelligence.
+Machine learning is a subset of AI in which systems learn patterns from data.
+Deep learning is a subset of machine learning that uses neural networks with multiple layers.
+A large language model is trained on large amounts of text and can generate or transform language.
+An embedding is a numerical vector representation of text. Similar meanings are often represented by vectors that are close in vector space.
+Cosine similarity compares the angle between two vectors. A value closer to 1 indicates greater similarity.
+Retrieval-augmented generation (RAG) retrieves relevant information and provides it to a language model as context before generating an answer.

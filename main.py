@@ -7,7 +7,7 @@ from google.genai import types
 from prompts import SYSTEM_PROMPT
 from conversation import Conversation
 from templates import explain_concept, quiz_me
-
+from rag.pipeline import answer_from_notes
 
 # ==========================================
 # 1. LOAD ENVIRONMENT VARIABLES
@@ -22,22 +22,19 @@ if not api_key:
         "API key not found. Please check your .env file."
     )
 
-
 # ==========================================
 # 2. INITIALIZE GEMINI CLIENT
 # ==========================================
 
 client = genai.Client(api_key=api_key)
 
-MODEL = "gemini-3.5-flash-lite"
-
+MODEL = os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite")
 
 # ==========================================
 # 3. CREATE CONVERSATION OBJECT
 # ==========================================
 
 conversation = Conversation()
-
 
 # ==========================================
 # 4. FUNCTION TO COMMUNICATE WITH GEMINI
@@ -50,9 +47,6 @@ def ask_llm(conversation):
 
         history = conversation.get_history()
 
-        # Convert conversation history
-        # into Gemini-compatible format
-
         for message in history:
 
             if message["role"] == "system":
@@ -60,7 +54,6 @@ def ask_llm(conversation):
 
             role = message["role"]
 
-            # Gemini uses "model" instead of "assistant"
             if role == "assistant":
                 role = "model"
 
@@ -75,7 +68,6 @@ def ask_llm(conversation):
                 )
             )
 
-        # Send conversation history to Gemini
         response = client.models.generate_content(
             model=MODEL,
             contents=contents,
@@ -91,7 +83,6 @@ def ask_llm(conversation):
         print(f"\nAPI Error: {error}")
         return None
 
-
 # ==========================================
 # 5. MAIN CHATBOT INTERFACE
 # ==========================================
@@ -101,13 +92,14 @@ print("          STUDYBUDDY AI")
 print("================================")
 
 print("Ask me anything!")
+
 print("\nAvailable Commands:")
 print("  /explain <topic>       - Explain a concept")
 print("  /quiz <topic> <number> - Generate a quiz")
+print("  /notes <question>      - Search your study notes")
 print("  quit                   - Exit chatbot")
 
 print("--------------------------------\n")
-
 
 # ==========================================
 # 6. CONTINUOUS CONVERSATION LOOP
@@ -119,19 +111,58 @@ while True:
 
         user_input = input("You: ").strip()
 
-        # Exit condition
         if user_input.lower() == "quit":
 
             print("\nStudyBuddy: Goodbye! Happy learning!")
             break
 
-        # Ignore empty input
         if not user_input:
             continue
 
+        # ==================================
+        # 7. HANDLE /NOTES COMMAND (WEEK 3)
+        # ==================================
+
+        if user_input.startswith("/notes"):
+
+            parts = user_input.split(maxsplit=1)
+
+            if len(parts) != 2 or not parts[1].strip():
+
+                print("Usage: /notes <question>\n")
+                continue
+
+            question = parts[1].strip()
+
+            try:
+
+                answer, sources = answer_from_notes(
+                    client,
+                    question
+                )
+
+                print("\nStudyBuddy:", answer)
+
+                print("\nSources used:")
+
+                for source in sources:
+
+                    print(
+                        f"- {source['source']} "
+                        f"(chunk {source['chunk_id']}, "
+                        f"score {source['score']:.3f})"
+                    )
+
+                print()
+
+            except Exception as error:
+
+                print(f"\nStudyBuddy: Notes search failed: {error}\n")
+
+            continue
 
         # ==================================
-        # 7. HANDLE /EXPLAIN COMMAND
+        # 8. HANDLE /EXPLAIN COMMAND
         # ==================================
 
         if user_input.startswith("/explain"):
@@ -147,9 +178,8 @@ while True:
 
             prompt = explain_concept(topic)
 
-
         # ==================================
-        # 8. HANDLE /QUIZ COMMAND
+        # 9. HANDLE /QUIZ COMMAND
         # ==================================
 
         elif user_input.startswith("/quiz"):
@@ -163,7 +193,6 @@ while True:
 
             try:
 
-                # Extract number from last position
                 num_questions = int(parts[-1])
 
                 if num_questions <= 0:
@@ -174,7 +203,6 @@ while True:
                 print("Please enter a valid positive number.\n")
                 continue
 
-            # Extract complete topic
             topic = " ".join(parts[1:-1])
 
             if not topic:
@@ -184,32 +212,28 @@ while True:
 
             prompt = quiz_me(topic, num_questions)
 
-
         # ==================================
-        # 9. HANDLE NORMAL CONVERSATION
+        # 10. NORMAL CONVERSATION
         # ==================================
 
         else:
 
             prompt = user_input
 
-
         # ==================================
-        # 10. STORE USER MESSAGE
+        # 11. STORE USER MESSAGE
         # ==================================
 
         conversation.add_message("user", prompt)
 
-
         # ==================================
-        # 11. GET AI RESPONSE
+        # 12. GET AI RESPONSE
         # ==================================
 
         answer = ask_llm(conversation)
 
-
         # ==================================
-        # 12. STORE AND DISPLAY AI RESPONSE
+        # 13. DISPLAY AI RESPONSE
         # ==================================
 
         if answer:
@@ -221,11 +245,9 @@ while True:
 
         else:
 
-            # Remove failed user message
             conversation.messages.pop()
 
             print("Please try again.\n")
-
 
     except KeyboardInterrupt:
 
