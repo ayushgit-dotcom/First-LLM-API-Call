@@ -1,0 +1,276 @@
+{
+    "project": "StudyBuddy AI",
+    "evaluation_date": "2026-12-01T16:56:06.567688+00:00",
+    "total_questions": 12,
+    "metrics": {
+        "retrieval_accuracy": 100.0,
+        "answer_pass_rate": 100.0,
+        "average_keyword_coverage": 100.0,
+        "overall_pass_rate": 100.0
+    },
+    "passed": 12,
+    "failed": 0,
+    "results": [
+        {
+            "question": "What is artificial intelligence?",
+            "expected_answer": "Artificial intelligence is the field of building systems that perform tasks associated with human intelligence.",
+            "generated_answer": "Artificial intelligence (AI) is the field of building systems that perform tasks associated with human intelligence.",
+            "expected_source": "ai_notes.txt",
+            "retrieved_sources": [
+                "ai_notes.txt",
+                "python_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "artificial intelligence",
+                "human intelligence"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is machine learning?",
+            "expected_answer": "Machine learning is a subset of AI in which systems learn patterns from data.",
+            "generated_answer": "Machine learning is a subset of artificial intelligence in which systems learn patterns from data.",
+            "expected_source": "ai_notes.txt",
+            "retrieved_sources": [
+                "ai_notes.txt",
+                "python_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "subset of AI",
+                "patterns",
+                "data"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is deep learning?",
+            "expected_answer": "Deep learning is a subset of machine learning that uses neural networks with multiple layers.",
+            "generated_answer": "Deep learning is a subset of machine learning that uses neural networks with multiple layers.",
+            "expected_source": "ai_notes.txt",
+            "retrieved_sources": [
+                "ai_notes.txt",
+                "python_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "subset of machine learning",
+                "neural networks",
+                "multiple layers"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is an embedding?",
+            "expected_answer": "An embedding is a numerical vector representation of text. Similar meanings are often represented by vectors close in vector space.",
+            "generated_answer": "Based on your notes, an embedding is a numerical vector representation of text. Additionally, similar meanings are often represented by vectors that are close in vector space.",
+            "expected_source": "ai_notes.txt",
+            "retrieved_sources": [
+                "ai_notes.txt",
+                "python_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "numerical vector",
+                "representation of text",
+                "vector space"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What does cosine similarity measure?",
+            "expected_answer": "Cosine similarity compares the angle between two vectors. A value closer to 1 indicates greater similarity.",
+            "generated_answer": "Cosine similarity compares the angle between two vectors. A value closer to 1 indicates greater similarity.",
+            "expected_source": "ai_notes.txt",
+            "retrieved_sources": [
+                "ai_notes.txt",
+                "python_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "angle",
+                "two vectors",
+                "closer to 1",
+                "similarity"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is retrieval-augmented generation?",
+            "expected_answer": "RAG retrieves relevant information and provides it to a language model as context before generating an answer.",
+            "generated_answer": "Retrieval-augmented generation (RAG) is a technique that retrieves relevant information and provides it to a language model as context before generating an answer.",
+            "expected_source": "ai_notes.txt",
+            "retrieved_sources": [
+                "ai_notes.txt",
+                "sample_notes.txt",
+                "python_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "retrieves relevant information",
+                "language model",
+                "context"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is Python?",
+            "expected_answer": "Python is a high-level, interpreted programming language known for readable syntax.",
+            "generated_answer": "Based on your notes, Python is a high-level, interpreted programming language known for its readable syntax.",
+            "expected_source": "python_notes.txt",
+            "retrieved_sources": [
+                "python_notes.txt",
+                "ai_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "high-level",
+                "interpreted",
+                "readable syntax"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is the difference between a list and a tuple?",
+            "expected_answer": "A list is an ordered, mutable collection, whereas a tuple is ordered and immutable.",
+            "generated_answer": "Based on your notes, here is the difference between a list and a tuple:\n\n* **A list** is an ordered, mutable collection.\n* **A tuple** is ordered and immutable.",
+            "expected_source": "python_notes.txt",
+            "retrieved_sources": [
+                "python_notes.txt",
+                "ai_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "ordered",
+                "mutable",
+                "immutable"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is a dictionary in Python?",
+            "expected_answer": "A dictionary stores key-value pairs.",
+            "generated_answer": "According to your notes, a dictionary is a data structure that stores key-value pairs.",
+            "expected_source": "python_notes.txt",
+            "retrieved_sources": [
+                "python_notes.txt",
+                "ai_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "key-value pairs"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "How are functions defined in Python?",
+            "expected_answer": "A function is defined using the def keyword. Functions help reuse code.",
+            "generated_answer": "Functions in Python are defined using the `def` keyword, and they help reuse code.",
+            "expected_source": "python_notes.txt",
+            "retrieved_sources": [
+                "python_notes.txt",
+                "ai_notes.txt",
+                "sample_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "def keyword",
+                "reuse code"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is active recall?",
+            "expected_answer": "Active recall means trying to remember information without looking at the notes.",
+            "generated_answer": "Active recall is a study technique that means trying to remember information without looking at the notes.",
+            "expected_source": "sample_notes.txt",
+            "retrieved_sources": [
+                "sample_notes.txt",
+                "ai_notes.txt",
+                "python_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "remember information",
+                "without looking",
+                "notes"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        },
+        {
+            "question": "What is spaced repetition?",
+            "expected_answer": "Spaced repetition means reviewing information at increasing intervals over time.",
+            "generated_answer": "Spaced repetition means reviewing information at increasing intervals over time.",
+            "expected_source": "sample_notes.txt",
+            "retrieved_sources": [
+                "sample_notes.txt",
+                "ai_notes.txt",
+                "python_notes.txt"
+            ],
+            "retrieval_passed": true,
+            "matched_keywords": [
+                "reviewing information",
+                "increasing intervals",
+                "over time"
+            ],
+            "missing_keywords": [],
+            "keyword_score": 100.0,
+            "answer_passed": true,
+            "overall_passed": true,
+            "error": null
+        }
+    ]
+}

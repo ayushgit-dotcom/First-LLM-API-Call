@@ -32,7 +32,15 @@ Context:
 
 Question: {question}
 
-Give a clear, student-friendly answer. Mention uncertainty if the notes are incomplete.
+Give a clear, student-friendly answer.
+
+IMPORTANT:
+1. Include all important facts from the relevant note excerpts.
+2. Do not omit useful details related to the question.
+3. Preserve important definitions and explanations.
+4. Answer the complete question using only the provided context.
+5. If multiple relevant details exist, include them in your answer.
+6. Mention uncertainty if the notes are incomplete.
 """
     response = client.models.generate_content(
         model=os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite"),
