@@ -1,180 +1,297 @@
 # StudyBuddy AI – Gemini-Powered Study Assistant
 
-StudyBuddy AI is a Python-based conversational AI study assistant powered by Google's Gemini API. It helps students understand concepts, generate quizzes, interact through context-aware conversations, and retrieve answers from personal study notes using Retrieval-Augmented Generation (RAG).
+An AI-powered study assistant built using Python and Google's Gemini API. StudyBuddy AI helps students understand concepts, generate quizzes, and retrieve answers from their personal study notes using Retrieval-Augmented Generation (RAG).
+
+---
+
+## Author & Developer
+
+**Developed by:** Ayushman Raula
+
+**Project Name:** StudyBuddy AI – Gemini-Powered Study Assistant
+
+**Role:** AI Developer
+
+**Internship:** Generative AI Internship at SkillMe
+
+This project was designed and developed as part of the SkillMe Generative AI Internship, covering LLM integration, prompt engineering, Retrieval-Augmented Generation, Streamlit application development, guardrails, and evaluation.
+
+---
+
+## Project Overview
+
+StudyBuddy AI is designed to make learning easier and more interactive. It uses Google's Gemini API to provide AI-powered responses and a RAG pipeline to answer questions based on personal study materials.
+
+The project gradually evolved from a basic LLM API integration into a complete AI-powered study assistant with a web interface, document retrieval, safety guardrails, and an evaluation framework.
+
+---
 
 ## Features
 
-### Week 1 – Gemini API Integration
-- Integrated Google's Gemini API using the Google Gen AI SDK.
-- Generated AI responses from user prompts.
+### 1. General Chat
+- Interact with Google's Gemini AI.
+- Ask questions and receive AI-generated responses.
+- Maintain conversation history.
 
-### Week 2 – Conversational Study Assistant
-- **AI Chatbot:** Ask questions and receive AI-generated responses.
-- **Conversation Memory:** Maintains the latest 10 user and assistant messages.
-- **System Prompt:** Uses reusable instructions to define the assistant's behaviour.
-- **Concept Explanation:** Explain topics using `/explain`.
-- **Quiz Generation:** Generate multiple-choice quizzes using `/quiz`.
-- **Context Management:** Removes older messages while preserving the system prompt.
+### 2. Explain Concept
+- Get easy-to-understand explanations of difficult topics.
+- Use structured explanations with examples.
+- Understand concepts through simple language.
 
-### Week 3 – Retrieval-Augmented Generation (RAG)
-- **Text Chunking:** Splits study notes into smaller chunks with overlapping content.
-- **Embeddings:** Generates vector embeddings using Gemini's embedding model.
-- **Semantic Retrieval:** Uses cosine similarity to find relevant note chunks.
-- **Top-3 Retrieval:** Selects the three most relevant chunks for a question.
-- **Embedding Cache:** Stores generated embeddings in a local JSON cache to reduce repeated API calls.
-- **Source References:** Displays the source filenames and retrieved chunk information.
-- **Grounded Answers:** Generates answers using retrieved study-note context.
+### 3. Generate Quiz
+- Generate multiple-choice questions on selected topics.
+- Specify the number of questions.
+- Get answers and explanations.
+
+### 4. Ask My Notes (RAG)
+- Ask questions based on personal study notes.
+- Retrieve relevant information using semantic search.
+- Generate answers using retrieved context.
+- Display source filenames, chunk IDs, and similarity scores.
+
+### 5. Custom TXT File Upload
+- Upload personal `.txt` study materials.
+- Ask questions based on uploaded content.
+- Retrieve relevant information from custom notes.
+
+### 6. Guardrails
+- Classify user requests as ALLOW, OFF_TOPIC, or UNSAFE.
+- Handle unsupported or inappropriate requests.
+- Use an uncertainty fallback when classification is unclear.
+
+### 7. Evaluation Framework
+- Evaluate retrieval and answer quality.
+- Use a 12-question evaluation dataset.
+- Calculate retrieval accuracy, answer pass rate, and keyword coverage.
+- Save evaluation results in JSON format.
+
+---
 
 ## Technologies Used
 
-- Python
-- Google Gemini API
-- Google Gen AI SDK
-- python-dotenv
-- pytest
-- Git and GitHub
+- **Programming Language:** Python 3.11
+- **LLM:** Google Gemini API
+- **SDK:** Google Gen AI SDK
+- **Frontend:** Streamlit
+- **RAG:** Retrieval-Augmented Generation
+- **Embeddings:** Semantic embeddings
+- **Similarity Measurement:** Cosine Similarity
+- **Environment Management:** python-dotenv
+- **Testing:** pytest
+- **Version Control:** Git and GitHub
+
+---
 
 ## Project Structure
 
 ```text
-First-LLM-API-Call/
+First-LLM-API-Call-Week3/
 │
+├── app.py
 ├── main.py
-├── prompts.py
+├── evaluate.py
+├── eval_questions.json
+├── evaluation_report.json
+├── requirements.txt
+│
 ├── conversation.py
+├── prompts.py
 ├── templates.py
 │
 ├── rag/
-│   ├── __init__.py
+│   ├── pipeline.py
 │   ├── chunking.py
 │   ├── embeddings.py
-│   ├── similarity.py
 │   ├── retrieval.py
-│   └── pipeline.py
+│   └── similarity.py
 │
 ├── notes/
-│   ├── python_notes.txt
 │   ├── ai_notes.txt
+│   ├── python_notes.txt
 │   └── sample_notes.txt
 │
 ├── tests/
 │   ├── test_chunking.py
 │   └── test_similarity.py
 │
-├── test_context.py
-├── test_conversation.py
-├── test_templates.py
-├── test_api.py
-│
-├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
+---
+
 ## Installation and Setup
 
-### 1. Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/ayushgit-dotcom/First-LLM-API-Call.git
 ```
 
-### 2. Open the project directory
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd First-LLM-API-Call
 ```
 
-### 3. Create a virtual environment
+### Step 3: Create a Virtual Environment
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
 Activate it on Windows:
 
 ```powershell
-.venv\Scripts\activate
+venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+### Step 4: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure your Gemini API key
+### Step 5: Configure Gemini API Key
 
-Create a `.env` file in the project directory:
+Create a `.env` file in the project root directory:
 
 ```env
-GEMINI_API_KEY=your_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Never upload your `.env` file to GitHub.
+Replace `your_gemini_api_key` with your own Gemini API key.
 
-### 6. Run StudyBuddy
+**Important:** Never upload your `.env` file or expose your API key on GitHub.
+
+---
+
+## Running the Application
+
+### Streamlit Web Application
+
+Run:
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser, usually at:
+
+```text
+http://localhost:8501
+```
+
+### Command-Line Application
+
+You can also run the original command-line chatbot:
 
 ```bash
 python main.py
 ```
 
-## Available Commands
+Available commands include:
 
-| Command | Description |
-|---|---|
-| `/explain Python` | Explains Python |
-| `/quiz Python 5` | Generates 5 Python quiz questions |
-| `/quiz Data Structures 5` | Generates 5 Data Structures quiz questions |
-| `/notes What is machine learning?` | Retrieves relevant study notes and generates an answer |
-| `quit` | Exits the chatbot |
-
-## RAG Workflow
-
-1. Load study notes from the `notes/` directory.
-2. Split the text into chunks with overlap.
-3. Generate embeddings for document chunks.
-4. Convert the user's question into a query embedding.
-5. Calculate cosine similarity between the query and document embeddings.
-6. Retrieve the top 3 relevant chunks.
-7. Generate an answer using the retrieved context.
-8. Display the answer along with source information.
-
-## Running Tests
-
-Run the Week 3 tests:
-
-```bash
-python -m pytest tests/ -q
+```text
+/explain <topic>
+/quiz <topic> <number>
+/notes <question>
+quit
 ```
-
-Run all pytest-discovered tests:
-
-```bash
-python -m pytest -q
-```
-
-## Learning Outcomes
-
-Through this project, I explored:
-
-- Integrating an LLM using an API.
-- Writing reusable system prompts.
-- Managing conversation history using Python classes.
-- Building reusable prompt templates.
-- Implementing chatbot commands.
-- Managing context length in AI applications.
-- Understanding text chunking and vector embeddings.
-- Implementing semantic search using cosine similarity.
-- Building a basic RAG pipeline.
-- Caching embeddings to reduce repeated API calls.
-
-## Internship Project
-
-Developed as part of the **Generative AI Virtual Internship at SkillMe – Weeks 1, 2 and 3**.
 
 ---
 
-**Author:** Ayushman Raula
+## Evaluation
 
-[GitHub Profile](https://github.com/ayushgit-dotcom)
+The project includes an evaluation framework using a dataset of 12 questions.
+
+Run the evaluation:
+
+```bash
+python evaluate.py
+```
+
+The results are saved in:
+
+```text
+evaluation_report.json
+```
+
+### Latest Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Total Questions | 12 |
+| Passed | 12 |
+| Failed | 0 |
+| Retrieval Accuracy | 100% |
+| Answer Pass Rate | 100% |
+| Average Keyword Coverage | 100% |
+| Overall Pass Rate | 100% |
+
+**Note:** These results are based on the current 12-question evaluation dataset and do not represent guaranteed performance on all possible questions.
+
+---
+
+## Running Tests
+
+Run the test suite using:
+
+```bash
+pytest -v
+```
+
+### Latest Test Results
+
+```text
+7 passed
+```
+
+All 7 existing tests passed successfully.
+
+---
+
+## Development Progress
+
+| Week | Work Completed |
+|---|---|
+| Week 1 | Introduction to LLMs and first Gemini API integration |
+| Week 2 | Prompt engineering and structured AI responses |
+| Week 3 | Retrieval-Augmented Generation (RAG), embeddings, chunking, and semantic retrieval |
+| Week 4 | Streamlit application, file upload, guardrails, and evaluation framework |
+
+---
+
+## Future Improvements
+
+- Support PDF and DOCX document uploads.
+- Add user authentication.
+- Improve conversation memory.
+- Add more advanced evaluation metrics.
+- Improve retrieval accuracy with better embedding and ranking techniques.
+- Deploy the application online.
+
+---
+
+## Internship Information
+
+**Program:** Generative AI Internship
+
+**Organization:** SkillMe
+
+**Project:** StudyBuddy AI – Gemini-Powered Study Assistant
+
+**Development:** Weeks 1–4
+
+---
+
+## Author
+
+**Ayushman Raula**
+
+AI Developer | B.Tech Computer Science Engineering (AI & ML)
+
+GitHub: [ayushgit-dotcom](https://github.com/ayushgit-dotcom)
+
+---
+
+*© 2026 Ayushman Raula. Developed as part of the SkillMe Generative AI Internship.*
